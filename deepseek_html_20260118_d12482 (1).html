@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowStack - Modern SaaS Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #4361ee;
+            --primary-purple: #9d4edd;
+            --teal: #4cc9f0;
+            --green: #38b000;
+            --pink: #f72585;
+            --orange: #fb8500;
+            --dark: #212529;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --radius: 12px;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background-color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .gradient-blue-purple {
+            background-image: linear-gradient(90deg, var(--primary-blue), var(--primary-purple));
+        }
+
+        .gradient-teal-green {
+            background-image: linear-gradient(90deg, var(--teal), var(--green));
+        }
+
+        .gradient-pink-orange {
+            background-image: linear-gradient(90deg, var(--pink), var(--orange));
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-image: linear-gradient(90deg, var(--primary-blue), var(--primary-purple));
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(67, 97, 238, 0.25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(67, 97, 238, 0.05);
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -300px;
+            right: -300px;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(67, 97, 238, 0.05) 0%, rgba(157, 78, 221, 0.03) 70%, transparent 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 40px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .app-badge {
+            height: 50px;
+            transition: var(--transition);
+        }
+
+        .app-badge:hover {
+            transform: translateY(-3px);
+        }
+
+        .stats {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            margin-top: 40px;
+        }
+
+        .phone-mockup {
+            position: relative;
+            width: 280px;
+            margin: 0 auto;
+        }
+
+        .phone-mockup img {
+            width: 100%;
+            display: block;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.15));
+            border-radius: 40px;
+        }
+
+        .floating-element {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(2) {
+            animation-delay: 1s;
+            top: -30px;
+            right: 30px;
+        }
+
+        .floating-element:nth-child(3) {
+            animation-delay: 2s;
+            bottom: 50px;
+            left: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Features Section */
+        .features {
+            background-color: #f9fafc;
+            position: relative;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--teal), transparent);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px;
+            color: var(--gray);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .feature-screenshot {
+            width: 100%;
+            max-width: 280px;
+            margin: 30px auto 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-screenshot img {
+            width: 100%;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .feature-screenshot:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Trusted Brands */
+        .brands {
+            padding: 60px 0;
+        }
+
+        .brands-logos {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .brand-logo {
+            height: 40px;
+            opacity: 0.7;
+            filter: grayscale(1);
+            transition: var(--transition);
+        }
+
+        .brand-logo:hover {
+            opacity: 1;
+            filter: grayscale(0);
+            transform: scale(1.05);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: #f9fafc;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            position: relative;
+            padding-top: 60px;
+        }
+
+        .testimonial-avatar {
+            position: absolute;
+            top: -30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid white;
+            box-shadow: var(--shadow);
+            background: linear-gradient(45deg, var(--primary-blue), var(--primary-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.5rem;
+        }
+
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .testimonial-role {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* FAQ Section */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .faq-item {
+            border-left: 4px solid transparent;
+            border-image: linear-gradient(to bottom, var(--teal), var(--green));
+            border-image-slice: 1;
+            padding-left: 20px;
+        }
+
+        .faq-item h4 {
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(90deg, var(--dark), #343a40);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 50px;
+            }
+            
+            .btn-group {
+                justify-content: center;
+            }
+            
+            .stats {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .phone-mockup {
+                width: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Transform Your Workflow with <span class="gradient-text gradient-blue-purple">FlowStack</span></h1>
+                    <p class="hero-subtitle">An intelligent SaaS platform that streamlines collaboration, automates workflows, and boosts productivity for modern teams.</p>
+                    
+                    <div class="btn-group">
+                        <a href="#" class="btn btn-primary">
+                            <i class="fas fa-rocket"></i>&nbsp; Start Free Trial
+                        </a>
+                        <a href="#" class="btn btn-outline">
+                            <i class="fas fa-play-circle"></i>&nbsp; Watch Demo
+                        </a>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <a href="#"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@develop/icons/appstore.svg" alt="App Store" class="app-badge" style="filter: invert(0%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(0%) contrast(100%); width: 150px;"></a>
+                        <a href="#"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@develop/icons/googleplay.svg" alt="Google Play" class="app-badge" style="filter: invert(0%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(0%) contrast(100%); width: 150px;"></a>
+                    </div>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-value gradient-text gradient-teal-green">10K+</div>
+                            <div class="stat-label">Active Users</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value gradient-text gradient-pink-orange">99.8%</div>
+                            <div class="stat-label">Uptime</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value gradient-text gradient-blue-purple">4.9★</div>
+                            <div class="stat-label">Rating</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-image">
+                    <div class="phone-mockup">
+                        <img src="https://images.unsplash.com/photo-1558655146-364adaf1fcc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="App Screenshot">
+                        <div class="floating-element">
+                            <div class="card" style="width: 120px; padding: 15px; position: absolute; top: -40px; left: -50px;">
+                                <div class="gradient-text gradient-teal-green" style="font-weight: 800; font-size: 1.5rem;">+42%</div>
+                                <div style="font-size: 0.8rem;">Productivity</div>
+                            </div>
+                        </div>
+                        <div class="floating-element">
+                            <div class="card" style="width: 140px; padding: 15px; position: absolute; bottom: 30px; right: -60px;">
+                                <div class="gradient-text gradient-pink-orange" style="font-weight: 800; font-size: 1.5rem;">24/7</div>
+                                <div style="font-size: 0.8rem;">Support</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>Powerful Features for <span class="gradient-text gradient-teal-green">Modern Teams</span></h2>
+            <p class="section-subtitle">Designed to streamline collaboration and automate workflows with an intuitive interface that anyone can master.</p>
+            
+            <div class="features-grid">
+                <div class="card">
+                    <div class="feature-icon gradient-text gradient-blue-purple" style="background: rgba(67, 97, 238, 0.1);">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Automated Workflows</h3>
+                    <p>Create custom automation rules that eliminate repetitive tasks and streamline your processes.</p>
+                    
+                    <div class="feature-screenshot">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Workflow Dashboard">
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="feature-icon gradient-text gradient-pink-orange" style="background: rgba(247, 37, 133, 0.1);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Team Collaboration</h3>
+                    <p>Real-time collaboration tools that keep your team in sync, no matter where they're working from.</p>
+                    
+                    <div class="feature-screenshot">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Team Collaboration">
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="feature-icon gradient-text gradient-teal-green" style="background: rgba(76, 201, 240, 0.1);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Advanced Analytics</h3>
+                    <p>Gain deep insights into your workflow with customizable dashboards and real-time reporting.</p>
+                    
+                    <div class="feature-screenshot">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Analytics Dashboard">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted Brands Section -->
+    <section class="brands">
+        <div class="container">
+            <h2>Trusted by <span class="gradient-text gradient-blue-purple">Innovative Teams</span></h2>
+            <p class="section-subtitle" style="max-width: 800px;">Join thousands of companies that rely on FlowStack to power their workflow and collaboration.</p>
+            
+            <div class="brands-logos">
+                <div class="brand-logo gradient-text gradient-blue-purple" style="font-weight: 800; font-size: 1.5rem;">TechCorp</div>
+                <div class="brand-logo gradient-text gradient-teal-green" style="font-weight: 800; font-size: 1.5rem;">InnovateCo</div>
+                <div class="brand-logo gradient-text gradient-pink-orange" style="font-weight: 800; font-size: 1.5rem;">StartUpHub</div>
+                <div class="brand-logo gradient-text gradient-blue-purple" style="font-weight: 800; font-size: 1.5rem;">DigitalFlow</div>
+                <div class="brand-logo gradient-text gradient-teal-green" style="font-weight: 800; font-size: 1.5rem;">NexusLabs</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>What Our <span class="gradient-text gradient-pink-orange">Users Say</span></h2>
+            <p class="section-subtitle">Hear from teams that have transformed their workflow with FlowStack.</p>
+            
+            <div class="testimonials-grid">
+                <div class="card testimonial-card">
+                    <div class="testimonial-avatar">
+                        AM
+                    </div>
+                    <p class="testimonial-text">"FlowStack has completely transformed how our remote team collaborates. The automated workflows have saved us <span class="gradient-text gradient-blue-purple">over 20 hours per week</span> on administrative tasks."</p>
+                    <div class="testimonial-author">Alex Morgan</div>
+                    <div class="testimonial-role">Product Manager, TechCorp</div>
+                </div>
+                
+                <div class="card testimonial-card">
+                    <div class="testimonial-avatar">
+                        SR
+                    </div>
+                    <p class="testimonial-text">"The analytics dashboard gives us insights we never had before. We've identified bottlenecks and optimized our processes, resulting in a <span class="gradient-text gradient-teal-green">42% increase in productivity</span>."</p>
+                    <div class="testimonial-author">Sam Rivera</div>
+                    <div class="testimonial-role">CTO, InnovateCo</div>
+                </div>
+                
+                <div class="card testimonial-card">
+                    <div class="testimonial-avatar">
+                        JL
+                    </div>
+                    <p class="testimonial-text">"Implementation was seamless, and the support team is exceptional. FlowStack has become an <span class="gradient-text gradient-pink-orange">indispensable tool</span> for our growing startup."</p>
+                    <div class="testimonial-author">Jordan Lee</div>
+                    <div class="testimonial-role">Founder, StartUpHub</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section>
+        <div class="container">
+            <h2>Frequently Asked <span class="gradient-text gradient-teal-green">Questions</span></h2>
+            <p class="section-subtitle">Get answers to common questions about FlowStack.</p>
+            
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>How secure is my data with FlowStack?</h4>
+                    <p>We use enterprise-grade encryption, SOC 2 compliance, and regular security audits to ensure your data is always protected.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4>Can I integrate with other tools we use?</h4>
+                    <p>Yes! FlowStack offers native integrations with 100+ popular tools including Slack, Google Workspace, Salesforce, and more.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4>Is there a free trial available?</h4>
+                    <p>Absolutely! Start with our 14-day free trial with full access to all features. No credit card required.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4>How long does implementation take?</h4>
+                    <p>Most teams are up and running in under an hour. Our onboarding specialists are available to help with more complex setups.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 60px;">
+                <a href="#" class="btn btn-primary" style="padding: 18px 40px; font-size: 1.1rem;">
+                    <i class="fas fa-rocket"></i>&nbsp; Start Your Free Trial Today
+                </a>
+                <p style="margin-top: 15px; font-size: 0.9rem;">No credit card required • 14-day free trial • Cancel anytime</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4 class="gradient-text gradient-blue-purple">FlowStack</h4>
+                    <p style="color: #adb5bd;">Transform your workflow with our intelligent SaaS platform designed for modern teams.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Integrations</a></li>
+                        <li><a href="#">Updates</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">GitHub</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 FlowStack. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Add scroll-based animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add intersection observer for fade-in animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe cards for animation
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+            // Observe headings for animation
+            document.querySelectorAll('h1, h2').forEach(heading => {
+                heading.style.opacity = '0';
+                heading.style.transform = 'translateY(20px)';
+                heading.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(heading);
+            });
+            
+            // Trigger initial animations
+            setTimeout(() => {
+                document.querySelectorAll('h1, h2, .card').forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 100) {
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateY(0)';
+                    }
+                });
+            }, 300);
+            
+            // Button glow effect
+            const primaryButton = document.querySelector('.btn-primary');
+            if (primaryButton) {
+                primaryButton.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 0 25px rgba(67, 97, 238, 0.5)';
+                });
+                
+                primaryButton.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '';
+                });
+            }
+            
+            // Add animation to testimonial avatars
+            document.querySelectorAll('.testimonial-avatar').forEach(avatar => {
+                avatar.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1) rotate(5deg)';
+                });
+                
+                avatar.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1) rotate(0deg)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
